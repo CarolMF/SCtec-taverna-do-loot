@@ -1,49 +1,49 @@
-import dadosLocais from "../../db.json"
-
-// Apenas usa a API caso esteja em ambiente de desenvolvimento
-const BASE_URL = import.meta.env.VITE_API_URL ||              
-                "http://localhost:3001";
-const USAR_API = import.meta.env.VITE_USE_API === "true" || 
-                import.meta.env.DEV;
-
-export async function buscarProdutos() {
-    if (!USAR_API) {
-        return dadosLocais.produtos;
-    }
-    try {
-        const resposta = await fetch(`${BASE_URL}/produtos`);
-        if (!resposta.ok) {
-            throw new Error(`Erro na requisição: ${resposta.status}`);
-        }
-        
-        const dados = await resposta.json();
-        return dados;
-    } catch (erro) {
-        console.error("Falha ao buscar produtos na API: ", erro);
-        throw erro;
-    }
-}
-
-export async function buscarProdutoPorId(id) {
-    if (!USAR_API) {
-        const produto = dadosLocais.produtos.find(p => String(p.id) === String(id))
-        return produto || null;
-    }
-    try {
-        const resposta = await fetch(`${BASE_URL}/produtos/${id}`);
-        if (!resposta.ok) {
-            if (resposta.status === 404) {
-                // Retorna nulo para ser tratado posteriormente como item não encontrado.
-                return null;
-            }
-            // Se não for 404, lança um erro genérico.
-            throw new Error(`Erro na requisição: ${resposta.status}`);
-        }
-        
-        const dados = await resposta.json();
-        return dados;
-    } catch (erro) {
-        console.error(`Falha ao buscar produto ${id} na API da Taverna: ${erro}`);
-        throw erro;
-    }
+import dadosLocais from "../../db.json";                                       
+                                                                                
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";      
+                                                                                
+// Em produção (Netlify/Vercel), import.meta.env.PROD é true.                             
+const USAR_DADOS_LOCAIS = import.meta.env.PROD;                                
+                                                                                
+export async function buscarProdutos() {                                                      
+    if (USAR_DADOS_LOCAIS) {                                                   
+        return dadosLocais.produtos;                                           
+    }                                                                          
+                                                                                
+    // Se estiver em desenvolvimento, usa a API (com fallback de segurança) 
+    try {                                                                      
+        const resposta = await fetch(`${BASE_URL}/produtos`);                  
+        if (!resposta.ok) {                                                    
+            throw new Error(`Erro na requisição: ${resposta.status}`);         
+        }                                                                      
+        return await resposta.json();                                          
+    } catch (erro) {                                                           
+        console.warn("API json-server indisponível. Usando dados locais como fallback:", erro);                                                     
+        return dadosLocais.produtos;                                           
+    }                                                                          
+}                                                                              
+                                                                                
+export async function buscarProdutoPorId(id) {                                 
+    if (USAR_DADOS_LOCAIS) {                                                   
+        const produto = dadosLocais.produtos.find((p) => String(p.id) ===      
+        String(id));                                                           
+        return produto || null;                                                
+    }                                                                          
+                                                                                
+    try {                                                                      
+        const resposta = await fetch(`${BASE_URL}/produtos/${id}`);            
+        if (!resposta.ok) {                                                    
+            if (resposta.status === 404) {                                     
+                return null;                                                   
+            }                                                                  
+            throw new Error(`Erro na requisição: ${resposta.status}`);         
+        }                                                                      
+        return await resposta.json();                                          
+    } catch (erro) {                                                           
+        console.warn(`API json-server indisponível para o item ${id}. Usando   
+        fallback:`, erro);                                                     
+        const produto = dadosLocais.produtos.find((p) => String(p.id) ===      
+        String(id));                                                           
+        return produto || null;                                                
+    }                                                                          
 }

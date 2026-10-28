@@ -1,366 +1,449 @@
 /* =========================================                                                                               
     1. VARIÁVEIS E TEMA (Cores, Fontes)                                                                                 
-    ========================================= */                                                                            
-:root {                                                                                                                    
-  --cor-fundo: #2b1d0c;                                                                                                    
-  --cor-pergaminho: #f4e8c1;                                                                                               
-  --cor-ouro: #fca311;
-  --cor-azul: #5b7b8b;                                                                                                
-  --cor-texto: #332211;                                                                                                    
-}                                                                                                                          
-                                                                                                                            
+    ========================================= */
+:root {
+	--cor-fundo: #2b1d0c;
+	--cor-pergaminho: #f4e8c1;
+	--cor-ouro: #fca311;
+	--cor-azul: #5b7b8b;
+	--cor-texto: #332211;
+}
+
 /* =========================================                                                                               
     2. RESET E ESTILOS GLOBAIS                                                                                              
-    ========================================= */                                                                            
-* {                                                                                                                        
-  box-sizing: border-box;                                                                                                  
-  margin: 0;                                                                                                               
-  padding: 0;                                                                                                              
-}                                                                                                                          
-                                                                                                                               
-body {                                                                                                                     
-  font-family: 'Geist Pixel', monospace, sans-serif;                                                                       
-  color: var(--cor-texto);                                                                                                 
-  min-height: 100vh;                                                                                                       
-  background-color: var(--cor-fundo);                                                                                      
-  background-image: url('./assets/img/bg/bg.jpg');                                                                         
-  background-size: cover;                                                                                                  
-  background-position: center;                                                                                             
-  background-attachment: fixed;                                                                                            
-  display: flex;                                                                                                           
-  justify-content: center;                                                                                                 
-  align-items: center;                                                                                                     
-  padding: 20px;                                                                                                           
-}         
-/* Títulos pixelados estilo arcade */                                                                                      
-h1, h2 {                                                                                                                   
-  font-family: 'Press Start 2P', monospace;                                                                                
-  text-align: center;                                                                                                      
-  color: #ffffff;                                                                                                          
-  text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;                                         
-  margin-bottom: 20px;                                                                                                     
-  letter-spacing: 1px;                                                                                                     
-}                                                                                                                          
-                                                                                                                            
-h1 {                                                                                                                       
-  font-size: 1.3rem;                                                                                                       
-}                                                                                                                          
-h2 {                                                                                                                       
-  font-size: 1rem;                                                                                                         
-}                                                                                                                                       
+    ========================================= */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: "Geist Pixel", monospace, sans-serif;
+	color: var(--cor-texto);
+	min-height: 100vh;
+	background-color: var(--cor-fundo);
+	background-image: url("./assets/img/bg/bg.jpg");
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+}
+/* Títulos pixelados estilo arcade */
+h1,
+h2 {
+	font-family: "Press Start 2P", monospace;
+	text-align: center;
+	color: #ffffff;
+	text-shadow:
+		2px 2px 0 #000,
+		-2px -2px 0 #000,
+		2px -2px 0 #000,
+		-2px 2px 0 #000;
+	margin-bottom: 20px;
+	letter-spacing: 1px;
+}
+
+h1 {
+	font-size: 1.3rem;
+}
+h2 {
+	font-size: 1rem;
+}
 /* =========================================                                                                               
     3. PÁGINA DO CARRINHO & ITENS                                                                                           
-    ========================================= */ 
-.pagina-carrinho,                                                                                                          
-.pagina-pagamento,                                                                                                         
-.pagina-resultado {                                                                                                        
-  width: 100%;                                                                                                             
-  max-width: 880px;                                                                                                        
-  border-radius: 16px;                                                                                                     
-  padding: 30px;                                                                                                           
-  box-shadow: 0 8px 0 #1b120c, 0 15px 25px rgba(0, 0, 0, 0.7);                                                             
-  display: flex;                                                                                                           
-  flex-direction: column;                                                                                                  
-  gap: 20px;                                                                                                               
-  position: relative;                                                                                                      
+    ========================================= */
+.pagina-carrinho,
+.pagina-pagamento,
+.pagina-resultado {
+	width: 100%;
+	max-width: 880px;
+	border-radius: 16px;
+	padding: 30px;
+	box-shadow:
+		0 8px 0 #1b120c,
+		0 15px 25px rgba(0, 0, 0, 0.7);
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	position: relative;
 }
 
 .pagina-carrinho {
-  background: #f4e8c1;                                                                                                     
-  border: 4px solid #4a2e18;
+	background: #f4e8c1;
+	border: 4px solid #4a2e18;
 }
-/* Títulos internos dentro do pergaminho */                   
-.pagina-carrinho h2,                                                                                                       
-.pagina-pagamento h2,                                                                                                      
-.texto-resultado h1 {                                                                                                      
-  color: #4a2e18;                                                                                                          
-  text-shadow: none;                                                                                                       
-  font-size: 1rem;                                                                                                         
+/* Títulos internos dentro do pergaminho */
+.pagina-carrinho h2,
+.pagina-pagamento h2,
+.texto-resultado h1 {
+	color: #4a2e18;
+	text-shadow: none;
+	font-size: 1rem;
 }
 
-.lista-produtos {                                                                                                          
-  list-style: none;                                                                                                        
-  display: flex;                                                                                                           
-  flex-direction: column;                                                                                                  
-  gap: 12px;                                                                                                               
-}                                                                                                                          
-                                                                                                                            
-.item-carrinho {                                                                                                           
-  display: flex;                                                                                                           
-  align-items: center;                                                                                                     
-  justify-content: space-between;                                                                                          
-  padding: 8px 12px;
-  gap: 2rem;                                                                                                       
-  background: rgba(0, 0, 0, 0.04);                                                                                         
-  border-bottom: 2px dashed #bba177;                                                                                       
-  font-size: 0.95rem;                                                                                                      
-  font-weight: bold;                                                                                                       
+.lista-produtos {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.item-carrinho {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8px 12px;
+	gap: 2rem;
+	background: rgba(0, 0, 0, 0.04);
+	border-bottom: 2px dashed #bba177;
+	font-size: 0.95rem;
+	font-weight: bold;
 }
 
 .item-titulo {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
 }
 
 .item-infos {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 2rem;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 2rem;
 }
-                                                                                                                            
-.item-carrinho .imagem-produto {                                                                                           
-  width: 54px;                                                                                                             
-  height: 54px;                                                                                                            
-  object-fit: contain;                                                                                                     
-  image-rendering: pixelated;                                                                                              
-  margin-right: 12px;                                                                                                      
-}                                                                                                                          
-                                                                                                                            
-.resumo-compra {                                                                                                           
-  display: flex;                                                                                                           
-  flex-direction: column;                                                                                                  
-  align-items: center;                                                                                                     
-  gap: 16px;                                                                                                               
-  border-top: 3px solid #7c5227;                                                                                           
-  padding-top: 16px;                                                                                                       
-}                                                                                                                          
-                                                                                                                            
-.resumo-linha {                                                                                                            
-  font-family: 'Press Start 2P', monospace;                                                                                
-  font-size: 0.9rem;                                                                                                       
-  width: 100%;                                                                                                             
-  display: flex;                                                                                                           
-  justify-content: flex-end;                                                                                               
-  gap: 12px;                                                                                                               
+
+.item-carrinho .imagem-produto {
+	width: 54px;
+	height: 54px;
+	object-fit: contain;
+	image-rendering: pixelated;
+	margin-right: 12px;
+}
+
+.resumo-compra {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	border-top: 3px solid #7c5227;
+	padding-top: 16px;
+}
+
+.resumo-linha {
+	font-family: "Press Start 2P", monospace;
+	font-size: 0.9rem;
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
 }
 
 /* =========================================                                                                               
     4. PÁGINA DE PAGAMENTO (FORMULÁRIO)                                                                                     
-    ========================================= */ 
-.pagina-pagamento{
-  background-image:                        
-  url('./assets/img/ui/papyrus.png'); 
-  background-size: 110% 110%;
-  background-repeat: no-repeat;                                                                                                  
-  background-position: center;
-  padding: 5rem;
-  border: none;
-  background-color: none;                                                                                             
-} 
+    ========================================= */
+.pagina-pagamento {
+	background-image: url("./assets/img/ui/papyrus.png");
+	background-size: 110% 110%;
+	background-repeat: no-repeat;
+	background-position: center;
+	padding: 5rem;
+	border: none;
+	background-color: none;
+}
 
-.form-pagamento {                                                                                                          
-  display: flex;                                                                                                           
-  flex-direction: column;                                                                                                  
-  gap: 16px;                                                                                                               
-}                                                                                                                          
-                                                                                                                            
-.campo {                                                                                                                   
-  display: flex;                                                                                                           
-  flex-direction: column;                                                                                                  
-  gap: 6px;                                                                                                                
-}                                                                                                                          
-                                                                                                                            
-.campo label {                                                                                                             
-  font-weight: bold;                                                                                                       
-  font-size: 0.85rem;                                                                                                      
-  color: #3d2410;                                                                                                          
-}                                                                                                                          
-                                                                                                                            
-.campo input {                                                                                                             
-  font-family: inherit;                                                                                                    
-  font-size: 0.95rem;                                                                                                      
-  padding: 10px 14px;                                                                                                      
-  background-color: #fdf8e9;                                                                                               
-  border: 2px solid #8d6235;                                                                                               
-  border-radius: 6px;                                                                                                      
-  color: #2b1d0c;                                                                                                          
-  outline: none;                                                                                                           
-  transition: border-color 0.2s, box-shadow 0.2s;                                                                          
-}                                                                                                                          
-                                                                                                                            
-/* Foco Visível para Acessibilidade */                                                                        
-.campo input:focus-visible,                                                                                                
-.btn-pixel:focus-visible {                                                                                                 
-  border-color: #d4af37;                                                                                                   
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.4);                                                                           
-}                                                                                                                          
-                                                                                                                            
-.grupo-campos {                                                                                                            
-  display: grid;                                                                                                           
-  grid-template-columns: 2fr 1fr;                                                                                          
-  gap: 12px;                                                                                                               
-}                                                                                                                          
-                                                                                                                            
-.erro {                                                                                                                    
-  color: #a31621;                                                                                                          
-  font-size: 0.75rem;                                                                                                      
-  font-weight: bold;                                                                                                       
-}                                                                                                                            
+.form-pagamento {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.campo {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.campo label {
+	font-weight: bold;
+	font-size: 0.85rem;
+	color: #3d2410;
+}
+
+.campo input {
+	font-family: inherit;
+	font-size: 0.95rem;
+	padding: 10px 14px;
+	background-color: #fdf8e9;
+	border: 2px solid #8d6235;
+	border-radius: 6px;
+	color: #2b1d0c;
+	outline: none;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+
+/* Foco Visível para Acessibilidade */
+.campo input:focus-visible,
+.btn-pixel:focus-visible {
+	border-color: #d4af37;
+	box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.4);
+}
+
+.grupo-campos {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 12px;
+}
+
+.erro {
+	color: #a31621;
+	font-size: 0.75rem;
+	font-weight: bold;
+}
 /* =========================================                                                                               
     5. PÁGINAS DE RESULTADO (SUCESSO / FALHA)                                                                               
-    ========================================= */                                                                            
+    ========================================= */
 .pagina-resultado {
-  display: flex;
-  flex-direction: row;
-  align-items: center;                                                                                                     
-  gap: 24px;
-  background-image: url('./assets/img/ui/paper.png'); 
-  background-size: 100% 100%;
-  box-shadow: none;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 24px;
+	background-image: url("./assets/img/ui/paper.png");
+	background-size: 100% 100%;
+	box-shadow: none;
 }
 .img-resultado {
-  width: 40%; 
-  object-fit: contain;
-  image-rendering: pixelated; 
-  flex-shrink: 0;
-  margin: 1rem 1rem 0 2rem;
-  align-self: flex-end;
+	width: 40%;
+	object-fit: contain;
+	image-rendering: pixelated;
+	flex-shrink: 0;
+	margin: 1rem 1rem 0 2rem;
+	align-self: flex-end;
 }
 .texto-resultado {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 2rem 1rem 2rem 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 2rem 1rem 2rem 1rem;
 }
 
-.pagina-falha h1 {                                                                                                         
-  color: #b31010;                                                                                                          
-  text-shadow: none;                                                                                                       
-  font-size: 1.1rem;                                                                                                       
+.pagina-falha h1 {
+	color: #b31010;
+	text-shadow: none;
+	font-size: 1.1rem;
 }
-       
+
 /* =========================================                                                                               
     6. BOTÃO ESTILO RPG COM SUPORTE A RIPPLE                                                                               
-    ========================================= */  
-                                                                                 
-.btn-pixel {                                                                                                               
-  position: relative;                                                                                                      
-  overflow: hidden; /* Garante que a onda não vaze para fora do botão */                                                   
-  font-family: 'Press Start 2P', monospace;                                                                                
-  font-size: 0.8rem;                                                                                                       
-  padding: 12px 24px;                                                                                                      
-  border-radius: 8px;                                                                                                      
-  cursor: pointer;                                                                                                         
-  text-decoration: none;                                                                                                   
-  display: inline-block;                                                                                                   
-  text-align: center;                                                                                                      
-  border: 3px solid #000;                                                                                                  
-  transition: transform 0.1s ease;                                                                                         
-  user-select: none;                                                                                                       
-}                                                                                                                          
-                                                                                                                            
-/* Variação Dourada (Continuar / Finalizar) */                                                                             
-.btn-ouro {                                                                                                                
-  background-color: var(--cor-ouro);                                                                                               
-  color: #1a1a1a;                                                                                                          
-  box-shadow: inset 0 -4px 0 #b36b00, 0 4px 0 #000;                                                                        
-}                                                                                                                          
-                                                                                                                            
-/* Variação Azul (Voltar) */                                                                                               
-.btn-azul {                                                                                                                
-  background-color: var(--cor-azul);                                                                                               
-  color: #ffffff;                                                                                                          
-  box-shadow: inset 0 -4px 0 #37474f, 0 4px 0 #000;                                                                        
-}                                                                                                                          
-                                                                                                                            
-.btn-pixel:active {                                                                                                        
-  transform: translateY(2px);                                                                                              
-  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.4), 0 2px 0 #000;                                                                
+    ========================================= */
+
+.btn-pixel {
+	position: relative;
+	overflow: hidden; /* Garante que a onda não vaze para fora do botão */
+	font-family: "Press Start 2P", monospace;
+	font-size: 0.8rem;
+	padding: 12px 24px;
+	border-radius: 8px;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-block;
+	text-align: center;
+	border: 3px solid #000;
+	transition: transform 0.1s ease;
+	user-select: none;
+}
+
+/* Variação Dourada (Continuar / Finalizar) */
+.btn-ouro {
+	background-color: var(--cor-ouro);
+	color: #1a1a1a;
+	box-shadow:
+		inset 0 -4px 0 #b36b00,
+		0 4px 0 #000;
+}
+
+/* Variação Azul (Voltar) */
+.btn-azul {
+	background-color: var(--cor-azul);
+	color: #ffffff;
+	box-shadow:
+		inset 0 -4px 0 #37474f,
+		0 4px 0 #000;
+}
+
+.btn-pixel:active {
+	transform: translateY(2px);
+	box-shadow:
+		inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+		0 2px 0 #000;
 }
 
 .btn-pixel:disabled {
-  background-color: #656a6c;                                                                                              
-  color: #ffffff;                                                                                                          
-  box-shadow: inset 0 -4px 0 #37474f, 0 4px 0 #000;
+	background-color: #656a6c;
+	color: #ffffff;
+	box-shadow:
+		inset 0 -4px 0 #37474f,
+		0 4px 0 #000;
 }
-                                                                                                                            
-/* A onda de luz do Ripple */                                                                                              
-.ripple-onda {                                                                                                             
-  position: absolute;                                                                                                      
-  border-radius: 50%;                                                                                                      
-  background: rgba(255, 255, 255, 0.6);                                                                                    
-  transform: scale(0);                                                                                                     
-  animation: animacao-ripple 600ms linear;                                                                                 
-  pointer-events: none;                                                                                                    
-}                                                                                                                          
-                                                                                                                            
-@keyframes animacao-ripple {                                                                                               
-  to {                                                                                                                     
-    transform: scale(4);                                                                                                   
-    opacity: 0;                                                                                                            
-  }                                                                                                                        
-}   
+
+/* A onda de luz do Ripple */
+.ripple-onda {
+	position: absolute;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.6);
+	transform: scale(0);
+	animation: animacao-ripple 600ms linear;
+	pointer-events: none;
+}
+
+@keyframes animacao-ripple {
+	to {
+		transform: scale(4);
+		opacity: 0;
+	}
+}
+
+.area-busca {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 24px 0;
+	width: 100%;
+	max-width: 500px;
+}
+
+.input-busca {
+	width: 100%;
+	padding: 10px 14px;
+	border: 2px solid #8b5a2b;
+	border-radius: 4px;
+	background-color: var(--cor-pergaminho);
+	color: var(--cor-texto);
+	font-family: inherit;
+	font-size: 0.9rem;
+	outline: none;
+}
+
+.input-busca:focus {
+	border-color: var(--cor-ouro);
+	box-shadow: 0 0 5px rgba(252, 163, 17, 0.5);
+}
+
+.btn-limpar,
+.btn-limpar-busca {
+	padding: 8px 14px;
+	background-color: var(--cor-azul);
+	color: #ffffff;
+	border: 2px solid #1a0f00;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: inherit;
+	font-weight: bold;
+}
+
+/* =========================================                                   
+    GRADE DE PRODUTOS RESPONSIVA (MOBILE-FIRST)                                 
+    ========================================= */
+
+/* Celular (padrão): 1 coluna */
+.grade-produtos {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	width: 100%;
+	margin-top: 20px;
+}
+
+/* Tablet (a partir de 600px / 768px): 2 colunas */
+@media (min-width: 600px) {
+	.grade-produtos {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 20px;
+	}
+}
+
+/* Desktop (a partir de 1024px): 4 colunas */
+@media (min-width: 1024px) {
+	.grade-produtos {
+		grid-template-columns: repeat(4, 1fr);
+		gap: 24px;
+	}
+}
+
 /* =========================================                                                                               
     7. RESPONSIVIDADE (MOBILE / MEDIA QUERIES)                                                                              
-    ========================================= */ 
-@media (max-width: 768px) {                                                                                                
-  body {                                                                                                                   
-    background-image: url('./assets/img/bg/bg-mobile.jpg');                                                                
-    padding: 10px;                                                                                                         
-  }                                                                                                                        
-                                                                                                                            
-  .pagina-carrinho {
-    padding: 1rem;
-    width: 90%;
-    margin: auto;
-  } 
-  .item-carrinho {
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.8rem;
-    font-size: 0.85rem;
-  }
-  .item-titulo {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }  
-  .resumo-linha {
-    font-size: 0.8rem;
-  }
+    ========================================= */
+@media (max-width: 768px) {
+	body {
+		background-image: url("./assets/img/bg/bg-mobile.jpg");
+		padding: 10px;
+	}
 
-  .pagina-pagamento,                                                                                                       
-  .pagina-resultado {                                                                                                      
-    padding: 3.5rem 2.5rem;
-    box-shadow: none;                                                                                                                                                                                                          
-  }                                                                                                                        
-                                                                                                                            
-  h1 {                                                                                                                     
-    font-size: 1rem;                                                                                                       
-  }
-  .pagina-pagamento{
-  background-image:                        
-  url('./assets/img/ui/papyrus-mobile.png');
-  width: 100%;                                                                                              
-  }
-  
-  .form-pagamento {
-    width: 100%;
-    max-width: 100%;
-  }
-                                                                                                                            
-  /* No mobile, imagem do personagem fica em cima do texto */                                                              
-  .pagina-resultado {
-    background-image:                        
-    url('./assets/img/ui/paper-mobile.png');                                                                                                       
-    flex-direction: column;                                                                                                
-    text-align: center;
-    gap: 1rem;
-    padding: 2rem 3rem;                                                                                                    
-  }                                                                                                                        
-                                                                                                                            
-  .img-resultado {
-    width: 100%;
-    max-width: 220px;                                                                                                                                                                                                                   
-    align-self: center;
-    border-bottom: 4px #2b1d0c solid;                                                                                                         
-  }                                                                                                                     
-                                                                                                                            
-  .grupo-campos {                                                                                                          
-    grid-template-columns: 1fr;                                                                                            
-  }                                                                                                                        
-  }
+	.pagina-carrinho {
+		padding: 1rem;
+		width: 90%;
+		margin: auto;
+	}
+	.item-carrinho {
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 0.8rem;
+		font-size: 0.85rem;
+	}
+	.item-titulo {
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+	.resumo-linha {
+		font-size: 0.8rem;
+	}
+
+	.pagina-pagamento,
+	.pagina-resultado {
+		padding: 3.5rem 2.5rem;
+		box-shadow: none;
+	}
+
+	h1 {
+		font-size: 1rem;
+	}
+	.pagina-pagamento {
+		background-image: url("./assets/img/ui/papyrus-mobile.png");
+		width: 100%;
+	}
+
+	.form-pagamento {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	/* No mobile, imagem do personagem fica em cima do texto */
+	.pagina-resultado {
+		background-image: url("./assets/img/ui/paper-mobile.png");
+		flex-direction: column;
+		text-align: center;
+		gap: 1rem;
+		padding: 2rem 3rem;
+	}
+
+	.img-resultado {
+		width: 100%;
+		max-width: 220px;
+		align-self: center;
+		border-bottom: 4px #2b1d0c solid;
+	}
+
+	.grupo-campos {
+		grid-template-columns: 1fr;
+	}
+}

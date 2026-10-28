@@ -1,0 +1,54 @@
+/* Card com estética de pergaminho pixelado */                      
+.card {                                                             
+    background-color: var(--cor-pergaminho);                          
+    border: 3px solid #8b5a2b;                                        
+    border-radius: 4px;                                               
+    box-shadow: 4px 4px 0 #1a0f00;                                    
+    padding: 16px;                                                    
+    display: flex;                                                    
+    flex-direction: column;                                           
+    align-items: center;                                              
+    text-align: center;                                               
+    gap: 10px;                                                        
+    transition: transform 0.2s ease, box-shadow 0.2s ease;            
+}                                                                   
+                                                                    
+.card:hover {                                                       
+    transform: translateY(-4px);                                      
+    box-shadow: 6px 6px 0 #1a0f00;                                    
+}                                                                   
+                                                                    
+/* Imagem centralizada com renderização pixelada nítida */          
+.imagem {                                                           
+    width: 140px;                                                     
+    height: 140px;                                                    
+    object-fit: contain;                                              
+    image-rendering: pixelated;                                       
+    margin-bottom: 8px;                                               
+}                                                                   
+                                                                    
+/* Nome do produto */                                               
+.nome {                                                             
+    font-size: 0.95rem;                                               
+    color: var(--cor-texto);                                          
+    font-weight: bold;                                                
+    margin-bottom: 4px;                                               
+}                                                                   
+                                                                    
+/* Tag/Badge de categoria clicável */                               
+.categoria {                                                        
+    background-color: #e2d19f;                                        
+    border: 1px solid #8b5a2b;                                        
+    border-radius: 3px;                                               
+    padding: 2px 8px;                                                 
+    font-size: 0.75rem;                                               
+    color: #5a3818;                                                   
+    cursor: pointer;                                                  
+    font-family: inherit;                                             
+    transition: background-color 0.15s ease;                          
+}                                                                   
+                                                                    
+.categoria:hover {                                                  
+    background-color: var(--cor-ouro);                                
+    color: #1a0f00;                                                   
+}
