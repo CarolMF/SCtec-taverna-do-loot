@@ -6,6 +6,7 @@ import Pagamento from "./pages/Pagamento.jsx";
 import Sucesso from "./pages/Sucesso.jsx";
 import Falha from "./pages/Falha.jsx";
 import NaoEncontrada from "./pages/NaoEncontrada.jsx";
+import { Produtos } from "./pages/Produtos.jsx";
 
 
 function App() {
@@ -13,8 +14,9 @@ function App() {
 		<Routes>
 			<Route element={<Layout />}>
 				<Route path='/' element={
-					<Navigate to="/produtos"               
+					<Navigate to='/produtos'               
                     replace />} />
+				<Route path='/produtos' element={<Produtos />} />
 				<Route path='/carrinho' element={<Carrinho />} />
 				<Route path='/sucesso' element={<Sucesso />} />
 				<Route path='/falha' element={<Falha />} />
