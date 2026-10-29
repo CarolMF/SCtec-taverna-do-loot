@@ -68,7 +68,7 @@ function Pagamento() {
     };
 
     return (
-        <main className="pagina-pagamento">                                                                                    
+        <section className="pagina-pagamento">                                                                                    
           <h1>Pagamento</h1>
           <h3>Total: {formatarMoeda(valorTotal)}</h3>                                                                                         
                                                                                                                                
@@ -135,7 +135,7 @@ function Pagamento() {
           <BotaoPixel to="/" variant="azul">                                                                                         
             VOLTAR                                                                                                                   
           </BotaoPixel>                                                                                                             
-        </main>
+        </section>
     )
 }
 export default Pagamento;

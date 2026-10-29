@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { buscarProdutos } from '../services/api.js';                            
 import { filtrarProdutos } from '../utils/busca.js';                            
 import { ProdutoCard } from '../components/ProdutoCard.jsx';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export function Produtos() {                                                    
     // Estados dos dados e requisição                                        
@@ -41,7 +42,8 @@ export function Produtos() {
             <div className="area-busca">                                            
                 <input                                                              
                     type="text"                                                     
-                    placeholder="Buscar pelo nome..."                   
+                    placeholder="Buscar pelo nome..."
+                    aria-label="Buscar equipamento pelo nome"                   
                     value={termoBusca}                                              
                     onChange={(e) => setTermoBusca(e.target.value)}                 
                     className="input-busca"                                         
@@ -56,8 +58,14 @@ export function Produtos() {
             </div>                                                                  
                                                                                     
             {/* Estado de Carregamento */}                                       
-            {carregando && <p className="status-mensagem">Carregando itens lendários
-            da taverna...</p>}                                                      
+            {carregando && (                                                               
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems:        
+                'center', gap: '12px', margin: '40px 0' }}>                                
+                    <CircularProgress sx={{ color: 'var(--cor-ouro)' }} />                 
+                    <p className="status-mensagem">Consultando os pergaminhos da           
+                    taverna...</p>                                                         
+                </div>                                                                     
+            )}                                                      
                                                                                     
             {/* Estado de Erro */}                                               
             {erro && <p className="status-erro">{erro}</p>}                         

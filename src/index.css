@@ -27,11 +27,10 @@ body {
 	background-size: cover;
 	background-position: center;
 	background-attachment: fixed;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	padding: 20px;
+	margin: 0;                                                                   
+	padding: 0;
 }
+
 /* Títulos pixelados estilo arcade */
 h1,
 h2 {
@@ -53,6 +52,26 @@ h1 {
 h2 {
 	font-size: 1rem;
 }
+
+/* O container geral da aplicação */                                           
+.app-layout {                                                                  
+	display: flex;                                                               
+	flex-direction: column;                                                      
+	min-height: 100vh;                                                           
+	width: 100%;                                                                 
+}                                                                              
+																				                                                                     
+.conteudo-principal {                                                          
+	flex: 1;                                                                     
+	display: flex;                                                               
+	flex-direction: column;                                                      
+	align-items: center;                                                         
+	justify-content: center;                                                     
+	padding: 80px 20px 40px 20px; /* 80px em cima dá a folga perfeita pro Header 
+	*/                                                                           
+	width: 100%;                                                                 
+}
+
 /* =========================================                                                                               
     3. PÁGINA DO CARRINHO & ITENS                                                                                           
     ========================================= */
@@ -468,7 +487,7 @@ h2 {
 @media (max-width: 768px) {
 	body {
 		background-image: url("./assets/img/bg/bg-mobile.jpg");
-		padding: 10px;
+		padding: 0px;
 	}
 
 	.pagina-carrinho {
@@ -489,7 +508,11 @@ h2 {
 		justify-content: center;
 	}
 	.resumo-linha {
-		font-size: 0.8rem;
+		display: flex;                                                             
+        flex-direction: column;             
+        align-items: flex-end;                       
+        gap: 6px;                                                                  
+        font-size: 0.8rem;
 	}
 
 	.pagina-pagamento,

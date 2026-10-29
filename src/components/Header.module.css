@@ -1,0 +1,87 @@
+.cabecalhoTaverna {                                                            
+    position: fixed;                                                             
+    top: 0;                                                                      
+    left: 0;                                                                     
+    width: 100%;                                                                 
+    height: 60px; /* Altura definida */                                          
+    z-index: 1000;                                                               
+    display: flex;                                                               
+    justify-content: space-between;                                              
+    align-items: center;                                                         
+    background-color: #1a0f00; /* Fundo bem sólido para não vazar nada por trás  
+    */                                                                           
+    border-bottom: 3px solid #8b5a2b;                                            
+    padding: 0 24px;                                                             
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);                                 
+}                                                                              
+
+/* Padrão Mobile: esconde o nome longo e mostra a sigla TL */                  
+.logoCompleto {                                                                
+    display: none;                                                               
+}                                                                              
+                                                                                
+.logoCompacto {                                                                
+    display: inline;                                                             
+}  
+
+.linkLogo {                                                                    
+    font-family: 'Press Start 2P', monospace;                                    
+    font-size: 0.95rem;                                                          
+    color: #ffffff;                                                              
+    text-decoration: none;                                                       
+    text-shadow: 2px 2px 0 #000;                                                 
+    display: flex;                                                               
+    align-items: center;                                                         
+    gap: 8px;                                                                    
+    transition: transform 0.15s ease;                                            
+}                                                                              
+                                                                                
+.linkLogo:hover {                                                              
+    transform: scale(1.03);                                                      
+}                                                                              
+                                                                                
+.navTaverna {                                                                  
+    display: flex;                                                               
+    align-items: center;                                                         
+    gap: 20px;                                                                   
+}                                                                              
+                                                                                
+.navLink {                                                                     
+    color: var(--cor-pergaminho);                                                
+    text-decoration: none;                                                       
+    font-weight: bold;                                                           
+    font-size: 0.9rem;                                                           
+    display: flex;                                                               
+    align-items: center;                                                         
+    gap: 6px;                                                                    
+    transition: color 0.15s ease;                                                
+}                                                                              
+                                                                                
+.navLink:hover {                                                               
+    color: var(--cor-ouro);                                                      
+}
+
+.textoCesta {                                                                  
+      display: none;                                                               
+    }  
+
+.iconeCarrinho {                                                               
+    font-size: 1.2rem;                                                           
+}
+                                                                                   
+/* Em telas maiores (tablet e desktop): exibe o texto normalmente */           
+@media (min-width: 600px) {                                                    
+    .textoCesta {                                                                
+        display: inline;                                                      
+    }
+    .iconeCarrinho {                                                               
+        font-size: 0.9rem;                                                           
+    }
+    .logoCompleto {                                                              
+        display: inline;                                                           
+    }                                                                            
+                                                                                
+    .logoCompacto {                                                              
+        display: none;                                                             
+    }                                                                                                                                                        
+}
