@@ -1,27 +1,37 @@
-// Produtos, subtotais e total da compra
-import produtos from "../data/produtos.js";
 import ItemCarrinho from "../components/ItemCarrinho.jsx";
 import ResumoCompra from "../components/ResumoCompra.jsx";
+import { useCarrinho } from "../hooks/useCarrinho.js";
+import BotaoPixel from "../components/BotaoPixel.jsx";
 
 function Carrinho() {
-    const total = produtos.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
+    const { itens, valorTotal } = useCarrinho();
+
+    if (itens.length === 0) {                                                      
+        return (                                                                   
+            <section className="carrinho-vazio">                                   
+                <h1>Sua Cesta está Vazia!</h1>                                     
+                <p>Você ainda não escolheu nenhum item lendário para sua           
+                aventura.</p>                                                      
+                <BotaoPixel to="/produtos" variant="ouro">                         
+                    EXPLORAR A TAVERNA                                             
+                </BotaoPixel>                                                      
+            </section>                                                             
+        );                                                                         
+    }
+
     return (
         <main className="pagina-carrinho">
             <h1>Cesta de Compras</h1>
             <ul className="lista-produtos">
-                {produtos.map((produto) => (
+                {itens.map((produto) => (
                     <ItemCarrinho 
-                    key={produto.id}
-                    nome={produto.nome}
-                    preco={produto.preco}
-                    quantidade={produto.quantidade}
-                    img={produto.img}
+                    item={produto}
                     />
                 ))}
             </ul>
 
             <section className="secao-resumo">
-                <ResumoCompra total={total}/>
+                <ResumoCompra total={valorTotal}/>
             </section>
         </main>
     )
