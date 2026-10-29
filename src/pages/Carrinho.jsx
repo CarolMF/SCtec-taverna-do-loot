@@ -8,7 +8,7 @@ function Carrinho() {
 
     if (itens.length === 0) {                                                      
         return (                                                                   
-            <section className="carrinho-vazio">                                   
+            <section className="carrinho-vazio pagina-carrinho">                                   
                 <h1>Sua Cesta está Vazia!</h1>                                     
                 <p>Você ainda não escolheu nenhum item lendário para sua           
                 aventura.</p>                                                      
@@ -20,7 +20,7 @@ function Carrinho() {
     }
 
     return (
-        <main className="pagina-carrinho">
+        <section className="pagina-carrinho">
             <h1>Cesta de Compras</h1>
             <ul className="lista-produtos">
                 {itens.map((produto) => (
@@ -34,7 +34,7 @@ function Carrinho() {
             <section className="secao-resumo">
                 <ResumoCompra total={valorTotal}/>
             </section>
-        </main>
+        </section>
     )
 }
 
