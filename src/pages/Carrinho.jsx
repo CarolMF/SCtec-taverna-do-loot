@@ -24,7 +24,8 @@ function Carrinho() {
             <h1>Cesta de Compras</h1>
             <ul className="lista-produtos">
                 {itens.map((produto) => (
-                    <ItemCarrinho 
+                    <ItemCarrinho
+                    key={produto.id} 
                     item={produto}
                     />
                 ))}
