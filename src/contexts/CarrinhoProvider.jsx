@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
-import { CarrinhoContext } from './CarrinhoContext.js'
-import { validarQuantidade } from '../utils/carrinho.js'
+import { CarrinhoContext } from './CarrinhoContext.js';
+import { validarQuantidade } from '../utils/carrinho.js';
+import { useCallback } from 'react';
 
 export function CarrinhoProvider({ children }) {              
     const [itens, setItens] = useState([]);                   
@@ -72,9 +73,9 @@ export function CarrinhoProvider({ children }) {
             item.id !== id)
         );
     }
-    function limparCarrinho() {
-        setItens([]);
-    }
+    const limparCarrinho = useCallback(() => {                                     
+        setItens([]);                                                              
+    }, []);
 
     // Cálculos com useMemo:                             
     const quantidadeTotal = useMemo(() => {
