@@ -378,6 +378,90 @@ h2 {
 	}
 }
 
+/* =========================================                                   
+	PÁGINA DE DETALHE DO PRODUTO                                                
+========================================= */                                
+.pagina-detalhe-produto {                                                      
+	background-color: var(--cor-pergaminho);                                     
+	border: 4px solid #8b5a2b;                                                   
+	border-radius: 6px;                                                          
+	box-shadow: 6px 6px 0 #1a0f00;                                               
+	padding: 24px;                                                               
+	max-width: 800px;                                                            
+	margin: 20px auto;                                                           
+	color: var(--cor-texto);                                                     
+}                                                                              
+																				
+.link-voltar {                                                                 
+	display: inline-block;                                                       
+	margin-bottom: 20px;                                                         
+	color: var(--cor-azul);                                                      
+	text-decoration: none;                                                       
+	font-weight: bold;                                                           
+}                                                                              
+																				
+.link-voltar:hover {                                                           
+	text-decoration: underline;                                                  
+}                                                                              
+																				
+.detalhe-conteudo {                                                            
+	display: flex;                                                               
+	flex-direction: column;                                                      
+	align-items: center;                                                         
+	gap: 24px;                                                                   
+}                                                                              
+																				
+@media (min-width: 600px) {                                                    
+	.detalhe-conteudo {                                                          
+	flex-direction: row;                                                       
+	align-items: flex-start;                                                   
+	}                                                                            
+}                                                                              
+																				
+.detalhe-imagem {                                                              
+	width: 220px;                                                                
+	height: 220px;                                                               
+	object-fit: contain;                                                         
+	image-rendering: pixelated;                                                  
+	border: 2px dashed #8b5a2b;                                                  
+	padding: 10px;                                                               
+	background-color: #faf3e0;                                                   
+}                                                                              
+																				
+.detalhe-info {                                                                
+	display: flex;                                                               
+	flex-direction: column;                                                      
+	gap: 12px;                                                                   
+	flex: 1;                                                                     
+}                                                                              
+																				
+.detalhe-categoria {                                                           
+	align-self: flex-start;                                                      
+	background-color: #e2d19f;                                                   
+	border: 1px solid #8b5a2b;                                                   
+	padding: 4px 10px;                                                           
+	font-size: 0.8rem;                                                           
+	font-weight: bold;                                                           
+}                                                                              
+																				
+.detalhe-descricao {                                                           
+	font-size: 0.95rem;                                                          
+	line-height: 1.5;                                                            
+	font-style: italic;                                                          
+	color: #4a3525;                                                              
+}                                                                              
+																				
+.detalhe-preco {                                                               
+	font-size: 1.3rem;                                                           
+	font-weight: bold;                                                           
+	color: #8b2500;                                                              
+}                                                                              
+																				
+.detalhe-estoque {                                                             
+	font-size: 0.85rem;                                                          
+	color: #555;                                                                 
+}
+
 /* =========================================                                                                               
     7. RESPONSIVIDADE (MOBILE / MEDIA QUERIES)                                                                              
     ========================================= */
