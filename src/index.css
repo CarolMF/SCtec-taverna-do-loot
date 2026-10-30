@@ -369,6 +369,80 @@ h2 {
 }
 
 /* =========================================                                   
+       CONTROLES DO CATÁLOGO (CATEGORIAS E ORDENAÇÃO)                              
+========================================= */                                
+.controles-catalogo {                                                          
+	display: flex;                                                                
+	flex-wrap: wrap;                                                              
+	justify-content: space-between;                                               
+	align-items: center;                                                          
+	gap: 16px;                                                                    
+	width: 100%;                                                                  
+	margin-bottom: 20px;                                                          
+}                                                                              
+																				
+.filtro-categorias {                                                           
+	display: flex;                                                                
+	flex-wrap: wrap;                                                              
+	gap: 8px;                                                                     
+}                                                                              
+																				
+.btn-categoria {                                                               
+	padding: 6px 14px;                                                            
+	background-color: rgba(43, 29, 12, 0.6);                                      
+	color: var(--cor-pergaminho);                                                 
+	border: 2px solid #8b5a2b;                                                    
+	border-radius: 4px;                                                           
+	cursor: pointer;                                                              
+	font-family: inherit;                                                         
+	font-size: 0.85rem;                                                           
+	font-weight: bold;                                                            
+	transition: all 0.2s;                                                         
+}                                                                              
+																				
+.btn-categoria:hover {                                                         
+	background-color: #8b5a2b;                                                    
+	color: #fff;                                                                  
+}                                                                              
+																				
+.btn-categoria-ativo {                                                         
+	background-color: var(--cor-ouro);                                            
+	color: #1a0f00;                                                               
+	border-color: #ffda73;                                                        
+	box-shadow: 0 0 8px rgba(252, 163, 17, 0.6);                                  
+}                                                                              
+																				
+.area-ordenacao {                                                              
+	display: flex;                                                                
+	align-items: center;                                                          
+	gap: 8px;                                                                     
+}                                                                              
+																				
+.label-ordenar {                                                               
+	font-size: 0.85rem;                                                           
+	font-weight: bold;                                                            
+	color: #ffffff;                                                               
+	text-shadow: 1px 1px 0 #000;                                                  
+}                                                                              
+																				
+.select-ordenacao {                                                            
+	padding: 6px 12px;                                                            
+	background-color: var(--cor-pergaminho);                                      
+	color: var(--cor-texto);                                                      
+	border: 2px solid #8b5a2b;                                                    
+	border-radius: 4px;                                                           
+	font-family: inherit;                                                         
+	font-size: 0.85rem;
+	font-weight: bold;
+	cursor: pointer;
+	outline: none;
+}                                                                              
+																				
+.select-ordenacao:focus {                                                      
+	border-color: var(--cor-ouro);
+}
+
+/* =========================================                                   
     GRADE DE PRODUTOS RESPONSIVA (MOBILE-FIRST)                                 
     ========================================= */
 
