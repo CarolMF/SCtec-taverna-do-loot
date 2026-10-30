@@ -17,7 +17,7 @@ export function usePagamento() {
             const cartaoValido = validaCartao(dadosFormulario.numeroCartao);
             
             if(cartaoValido) {
-                navigate('/sucesso');
+                navigate('/sucesso', { state: { compraConfirmada: true } });
             } else {
                 navigate('/falha')
             }

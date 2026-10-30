@@ -1,0 +1,102 @@
+.itemCarrinho {                                                                
+    display: flex;                                                               
+    flex-direction: column;                                                      
+    background-color: var(--cor-pergaminho);                                     
+    border: 2px solid #8b5a2b;                                                   
+    border-radius: 4px;                                                          
+    padding: 12px;                                                               
+    margin-bottom: 12px;                                                         
+    gap: 12px;                                                                   
+    box-shadow: 2px 2px 0 #1a0f00;                                               
+}                                                                              
+                                                                                
+@media (min-width: 650px) {                                                    
+    .itemCarrinho {                                                              
+        flex-direction: row;                                                       
+        align-items: center;                                                       
+        justify-content: space-between;                                            
+    }                                                                            
+}                                                                              
+                                                                                
+.itemTitulo {                                                                  
+    display: flex;                                                               
+    align-items: center;                                                         
+    gap: 12px;                                                                   
+}                                                                              
+                                                                                
+.imagem {                                                                      
+    width: 50px;                                                                 
+    height: 50px;                                                                
+    object-fit: contain;                                                         
+    image-rendering: pixelated;                                                  
+    border: 1px solid #8b5a2b;                                                   
+    background-color: #faf3e0;                                                   
+    padding: 2px;                                                                
+}                                                                              
+                                                                                
+.itemInfos {                                                                   
+    display: flex;                                                               
+    align-items: center;                                                         
+    justify-content: space-between;                                              
+    gap: 16px;                                                                   
+    flex-wrap: wrap;                                                             
+}                                                                              
+                                                                                
+.coluna {                                                                      
+    display: flex;                                                               
+    flex-direction: column;                                                      
+    font-size: 0.85rem;                                                          
+}                                                                              
+                                                                                
+.controlesQtd {                                                                
+    display: flex;                                                               
+    align-items: center;                                                         
+    gap: 6px;                                                                    
+    margin-top: 2px;                                                             
+}                                                                              
+                                                                                
+.btnQtd {                                                                      
+    width: 26px;                                                                 
+    height: 26px;                                                                
+    background-color: var(--cor-ouro);                                           
+    color: #1a0f00;                                                              
+    border: 1px solid #1a0f00;                                                   
+    border-radius: 3px;                                                          
+    font-weight: bold;                                                           
+    cursor: pointer;                                                             
+    display: flex;                                                               
+    align-items: center;                                                         
+    justify-content: center;                                                     
+}                                                                              
+                                                                                
+.btnQtd:disabled {                                                             
+    opacity: 0.4;                                                                
+    cursor: not-allowed;                                                         
+    background-color: #ccc;                                                      
+}                                                                              
+                                                                                
+.numeroQtd {                                                                   
+    font-weight: bold;                                                           
+    min-width: 20px;                                                             
+    text-align: center;                                                          
+}                                                                              
+                                                                                
+.btnRemover {                                                                  
+    background-color: #d90429;                                                   
+    color: #ffffff;                                                              
+    border: 1px solid #1a0f00;                                                   
+    border-radius: 3px;                                                          
+    width: 28px;                                                                 
+    height: 28px;                                                                
+    font-weight: bold;                                                           
+    cursor: pointer;                                                             
+    display: flex;                                                               
+    align-items: center;                                                         
+    justify-content: center;                                                     
+    transition: transform 0.1s ease;                                             
+}                                                                              
+                                                                                
+.btnRemover:hover {                                                            
+    transform: scale(1.1);                                                       
+    background-color: #ef233c;                                                   
+}

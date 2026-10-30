@@ -5,6 +5,8 @@ import { z } from 'zod';
 import BotaoPixel from '../components/BotaoPixel.jsx'                                                                                                  
 import { usePagamento } from "../hooks/usePagamento.js";
 import { mascaraValidade } from '../utils/mascaras.js';
+import { useCarrinho } from '../hooks/useCarrinho.js';
+import { formatarMoeda } from '../utils/formatarMoeda.js';
 
 const pagamentoSchema = z.object({
     titular: z.string().min(1, 'Nome do titular deve ser preenchido').min(3, 'Digite o nome completo').refine((val) => {
@@ -51,6 +53,7 @@ const pagamentoSchema = z.object({
 
 function Pagamento() {
     const { isProcessing, processarPagamento } = usePagamento();
+    const { valorTotal } = useCarrinho();
     const {
         register, 
         handleSubmit, 
@@ -65,8 +68,9 @@ function Pagamento() {
     };
 
     return (
-        <main className="pagina-pagamento">                                                                                    
-          <h1>Pagamento</h1>                                                                                         
+        <section className="pagina-pagamento">                                                                                    
+          <h1>Pagamento</h1>
+          <h3>Total: {formatarMoeda(valorTotal)}</h3>                                                                                         
                                                                                                                                
           <form onSubmit={handleSubmit(aoEnviar)} className="form-pagamento">                                                
             {/* Campo Titular */}                                                                                              
@@ -131,7 +135,7 @@ function Pagamento() {
           <BotaoPixel to="/" variant="azul">                                                                                         
             VOLTAR                                                                                                                   
           </BotaoPixel>                                                                                                             
-        </main>
+        </section>
     )
 }
 export default Pagamento;
