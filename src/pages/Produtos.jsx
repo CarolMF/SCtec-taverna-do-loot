@@ -13,10 +13,39 @@ export function Produtos() {
     // Estado do campo de busca controlado                                   
     const [termoBusca, setTermoBusca] = useState(""); 
 
-    // Filtro com useMemo
-    const produtosFiltrados = useMemo(() => {                                       
-        return filtrarProdutos(produtos, termoBusca);                               
-    }, [produtos, termoBusca]);
+    // Novos estados para categoria e ordenação                                
+    const [categoriaSelecionada, setCategoriaSelecionada] = useState("Todas"); 
+    const [ordenacao, setOrdenacao] = useState("padrao");                      
+                                                                                
+    // Extrai categorias únicas dinamicamente dos produtos carregados          
+    const categorias = useMemo(() => {                                         
+        const lista = produtos.map((p) => p.categoria);                        
+        return ["Todas", ...Array.from(new Set(lista))];                       
+    }, [produtos]);
+
+    // Pipeline com useMemo: busca -> categoria -> ordenação                   
+    const produtosFiltrados = useMemo(() => {                                  
+        // 1. Filtragem textual                                                
+        let resultado = filtrarProdutos(produtos, termoBusca);                 
+                                                                                
+        // 2. Filtragem por categoria                                          
+        if (categoriaSelecionada !== "Todas") {                                
+            resultado = resultado.filter((p) => p.categoria ===                
+            categoriaSelecionada);                                             
+        }                                                                      
+                                                                                
+        // 3. Ordenação                                                        
+        if (ordenacao === "menor-preco") {                                     
+            resultado = [...resultado].sort((a, b) => a.preco - b.preco);      
+        } else if (ordenacao === "maior-preco") {                              
+            resultado = [...resultado].sort((a, b) => b.preco - a.preco);      
+        } else if (ordenacao === "nome-az") {                                  
+            resultado = [...resultado].sort((a, b) =>                          
+            a.nome.localeCompare(b.nome));                                     
+        }                                                                      
+                                                                                
+        return resultado;                                                      
+    }, [produtos, termoBusca, categoriaSelecionada, ordenacao]);
 
     useEffect(() => {                                                               
         async function carregarCatalogo() {                                         
@@ -55,6 +84,40 @@ export function Produtos() {
                         Limpar                                                      
                     </button>                                                       
                 )}                                                                  
+            </div>
+
+            {/* Controles de Filtros por Categoria e Ordenação */}             
+            <div className="controles-catalogo">                               
+                <div className="filtro-categorias" role="group"                
+                aria-label="Filtrar por categoria">                            
+                    {categorias.map((cat) => (                                 
+                        <button                                                
+                            key={cat}                                          
+                            type="button"                                      
+                            onClick={() => setCategoriaSelecionada(cat)}       
+                            className={`btn-categoria ${categoriaSelecionada   
+                            === cat ? 'btn-categoria-ativo' : ''}`}            
+                        >                                                      
+                            {cat}                                              
+                        </button>                                              
+                    ))}                                                        
+                </div>                                                         
+                                                                                
+                <div className="area-ordenacao">                               
+                    <label htmlFor="select-ordenar"                            
+                    className="label-ordenar">Ordenar:</label>                 
+                    <select                                                    
+                        id="select-ordenar"                                    
+                        value={ordenacao}                                      
+                        onChange={(e) => setOrdenacao(e.target.value)}         
+                        className="select-ordenacao"                           
+                    >                                                          
+                        <option value="padrao">Padrão</option>                 
+                        <option value="menor-preco">Menor Preço 🪙</option>    
+                        <option value="maior-preco">Maior Preço 💰</option>    
+                        <option value="nome-az">Nome (A-Z) 🔤</option>         
+                    </select>                                                  
+                </div>                                                         
             </div>                                                                  
                                                                                     
             {/* Estado de Carregamento */}                                       
@@ -89,7 +152,7 @@ export function Produtos() {
                         <ProdutoCard                                                
                             key={produto.id}                                        
                             produto={produto}                                       
-                            onSelecionarCategoria={(cat) => setTermoBusca(cat)} 
+                            onSelecionarCategoria={(cat) => setCategoriaSelecionada(cat)} 
                         />                                                          
                     ))}                                                             
                 </div>                                                              
