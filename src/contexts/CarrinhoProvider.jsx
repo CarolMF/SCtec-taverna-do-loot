@@ -1,10 +1,26 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { CarrinhoContext } from './CarrinhoContext.js';
 import { validarQuantidade } from '../utils/carrinho.js';
-import { useCallback } from 'react';
 
-export function CarrinhoProvider({ children }) {              
-    const [itens, setItens] = useState([]);                   
+export function CarrinhoProvider({ children }) {
+    const STORAGE_KEY = '@taverna-do-loot:carrinho';              
+    const [itens, setItens] = useState(() => {                                 
+        try {                                                                  
+            const dadosSalvos = localStorage.getItem(STORAGE_KEY);             
+            return dadosSalvos ? JSON.parse(dadosSalvos) : [];                 
+        } catch (erro) {                                                       
+            console.error("Erro ao carregar carrinho do localStorage:", erro); 
+            return [];                                                         
+        }                                                                      
+    });
+        
+    useEffect(() => {                                                          
+            try {                                                                  
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));          
+            } catch (erro) {                                                       
+                console.error("Erro ao salvar carrinho no localStorage:", erro);   
+            }                                                                      
+        }, [itens]);    
                                                                 
     function adicionarItem(produto) {                                            
                                           
