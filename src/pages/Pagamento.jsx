@@ -26,20 +26,35 @@ const pagamentoSchema = z.object({
         return tamanhoMinimo && apenasNumeros;
     }, 'O cartão deve ter exatamente 16 dígitos'),
 
-    validade: z.string().min(1, 'A validade deve ser preenchida').refine((val) => {
-        if (val.length !== 5 || !val.includes('/')) return false;
-
-        // Separa data de validade e converte em números
-        const [mesStr, anoStr] = val.split('/');
-        const mes = Number(mesStr);
-        const ano = Number(anoStr);
-
-        // Checa se mês e ano são válidos
-        const mesValido = mesStr.length == 2 && !isNaN(mes) && mes >= 1 && mes <= 12;
-        const anoValido = anoStr.length == 2 && !isNaN(ano);
-
-        return mesValido && anoValido;
-    }, 'Validade inválida. Use o formato MM/AA (ex: 12/28)'),
+    validade: z.string().min(1, 'A validade deve ser preenchida')              
+        .refine((val) => {                                                     
+            if (val.length !== 5 || !val.includes('/')) return false;          
+                                                                                
+            const [mesStr, anoStr] = val.split('/');                           
+            const mes = Number(mesStr);                                        
+            const ano = Number(anoStr);                                        
+                                                                                
+            return mesStr.length === 2 && !isNaN(mes) && mes >= 1 && mes <= 12 
+            && anoStr.length === 2 && !isNaN(ano);                             
+        }, 'Validade inválida. Use o formato MM/AA (ex: 12/28)')               
+        .refine((val) => {                                                     
+            const [mesStr, anoStr] = val.split('/');                           
+            const mes = Number(mesStr);                                        
+            const ano = Number(anoStr);                                        
+                                                                                
+            const dataAtual = new Date();                                      
+            const anoAtual = dataAtual.getFullYear() % 100; // Ex: 2026 -> 26  
+            const mesAtual = dataAtual.getMonth() + 1; // 1 a 12               
+                                                                                
+            // Se o ano for anterior ao ano atual, venceu                      
+            if (ano < anoAtual) return false;                                  
+            // Se for o mesmo ano, mas o mês já passou, venceu                 
+            if (ano === anoAtual && mes < mesAtual) return false;              
+            // Limite de sanidade (cartões não duram mais de 20 anos no futuro)
+            if (ano > anoAtual + 20) return false;                             
+                                                                                
+            return true;                                                       
+        }, 'Cartão vencido! Verifique a data de validade'),
 
     cvv: z.string().min(1, 'O CVV deve ser preenchido').refine((val) => {
         // Checa tamanho mínimo de 3 caracteres
