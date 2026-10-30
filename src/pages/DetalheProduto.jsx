@@ -40,25 +40,27 @@ export function DetalheProduto() {
 
     if (erro) {                                                                    
         return (                                                                   
-            <div className="status-erro">                                          
-                <p>{erro}</p>                                                      
-                <Link to="/produtos" className="nav-link">Voltar ao Catálogo</Link>
-            </div>                                                                 
+            <section className="produto-nao-encontrado">                                                                                                         
+                    <p className="status-erro">{erro}</p>                                                                                                            
+                    <BotaoPixel to="/produtos" variant="ouro">                     
+                        VOLTAR AO CATÁLOGO                                         
+                    </BotaoPixel>                                                  
+                </section>                                                                 
         );                                                                         
     }
 
     if (!produto) {                                                                
         return (                                                                   
-            <section className="produto-nao-encontrado">                           
-                <h2>Produto não encontrado!</h2>                                   
-                <p>Esse item lendário não consta nos registros desta Taverna.</p>  
-                <Link to="/produtos" className="btn-voltar">                       
-                    Voltar ao Catálogo                                             
-                </Link>                                                            
-            </section>                                                             
+            <section className="produto-nao-encontrado">                                                                                                  
+            <h2>Produto não encontrado!</h2>                                                                                                          
+            <p>Esse item lendário não consta nos registros desta           
+            Taverna.</p>                                                   
+            <BotaoPixel to="/produtos" variant="ouro">                                                                                                
+                VOLTAR AO CATÁLOGO                                                                                                                     
+            </BotaoPixel>                                                                                                                             
+        </section>                                                             
         );                                                                         
     } 
-
 
     return (
         <article className="pagina-detalhe-produto">                               
