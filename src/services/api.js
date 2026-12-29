@@ -5,9 +5,17 @@ const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 // Em produção (Netlify/Vercel), import.meta.env.PROD é true.                             
 const USAR_DADOS_LOCAIS = import.meta.env.PROD;                                
                                                                                 
+// No db.json, o caminho da imagem é um texto ("/images/items/item_1.webp"), que o Vite
+// não ajusta. Aqui ele ganha o subcaminho do site (ver `base` em vite.config.js).
+function comImagemNoSite(produto) {
+    return { ...produto, imagem: import.meta.env.BASE_URL + produto.imagem.replace(/^\//, "") };
+}
+
+const produtosLocais = dadosLocais.produtos.map(comImagemNoSite);
+
 export async function buscarProdutos() {                                                      
     if (USAR_DADOS_LOCAIS) {                                                   
-        return dadosLocais.produtos;                                           
+        return produtosLocais;
     }                                                                          
                                                                                 
     // Se estiver em desenvolvimento, usa a API (com fallback de segurança) 
@@ -16,16 +24,17 @@ export async function buscarProdutos() {
         if (!resposta.ok) {                                                    
             throw new Error(`Erro na requisição: ${resposta.status}`);         
         }                                                                      
-        return await resposta.json();                                          
+        const produtos = await resposta.json();
+        return produtos.map(comImagemNoSite);
     } catch (erro) {                                                           
         console.warn("API json-server indisponível. Usando dados locais como fallback:", erro);                                                     
-        return dadosLocais.produtos;                                           
+        return produtosLocais;
     }                                                                          
 }                                                                              
                                                                                 
 export async function buscarProdutoPorId(id) {                                 
     if (USAR_DADOS_LOCAIS) {                                                   
-        const produto = dadosLocais.produtos.find((p) => String(p.id) ===      
+        const produto = produtosLocais.find((p) => String(p.id) ===
         String(id));                                                           
         return produto || null;                                                
     }                                                                          
@@ -38,11 +47,11 @@ export async function buscarProdutoPorId(id) {
             }                                                                  
             throw new Error(`Erro na requisição: ${resposta.status}`);         
         }                                                                      
-        return await resposta.json();                                          
+        return comImagemNoSite(await resposta.json());
     } catch (erro) {                                                           
         console.warn(`API json-server indisponível para o item ${id}. Usando   
         fallback:`, erro);                                                     
-        const produto = dadosLocais.produtos.find((p) => String(p.id) ===      
+        const produto = produtosLocais.find((p) => String(p.id) ===
         String(id));                                                           
         return produto || null;                                                
     }                                                                          

@@ -1,0 +1,12 @@
+# Mantém o endereço antigo (taverna-do-loot.netlify.app) no ar durante a mudança para a
+# Cloudflare. Lá o site fica na raiz, e não em /tavernadoloot/.
+[build]
+  command = "npm run build -- --base=/"
+  publish = "dist"
+
+# Qualquer endereço recebe o index.html, e o React Router mostra a página certa.
+# (Substitui o public/_redirects, que a Cloudflare também leria.)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

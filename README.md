@@ -95,7 +95,6 @@ A estrutura do projeto segue o padrão modular com separação clara de responsa
 ```text
 taverna-do-loot/
 ├── public/
-│   ├── _redirects               # Regra de roteamento SPA para a Netlify (wildcard -> index.html 200)
 │   ├── favicon.svg              # Ícone pixel art da taverna
 │   └── images/
 │       └── items/               # Sprites temáticos em formato WebP otimizado
@@ -150,7 +149,9 @@ taverna-do-loot/
 │   └── main.jsx                 # Ponto de entrada com BrowserRouter
 ├── db.json                      # Catálogo com 13 itens lendários e suas categorias
 ├── package.json                 # Dependências e scripts de execução
+├── netlify.toml                 # Build e rotas da SPA na Netlify (endereço antigo)
 ├── vite.config.js               # Configuração do Vite e do Vitest
+├── wrangler.jsonc               # Publicação na Cloudflare (carolcorax.com/tavernadoloot/)
 └── README.md                    # Documentação oficial da taverna
 ```
 
@@ -185,7 +186,7 @@ Abra dois terminais (ou execute a API em segundo plano):
   ```bash
   npm run dev
   ```
-  *Abra no navegador em `http://localhost:5173/`.*
+  *Abra no navegador em `http://localhost:5173/tavernadoloot/`.*
 
 > 💡 **Nota de Resiliência:** Caso esqueça de rodar o comando `npm run api`, não se preocupe! A Taverna conta com um mecanismo automático de fallback que consome o catálogo do `db.json` local sem deixar o aventureiro na mão.
 
