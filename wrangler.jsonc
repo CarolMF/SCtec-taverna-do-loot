@@ -1,0 +1,28 @@
+// Configuração do Cloudflare Workers: o site é só de arquivos estáticos (sem código de
+// Worker), publicado em carolcorax.com/tavernadoloot/. A cada push na main, a Cloudflare
+// roda `npm run build` e `npx wrangler deploy`, lendo este arquivo.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "taverna-do-loot",
+  "compatibility_date": "2026-12-18",
+  // Só estes endereços chegam aqui; o resto de carolcorax.com continua com o portfólio.
+  // São dois porque "tavernadoloot*" também pegaria endereços como /tavernadolootes.
+  "routes": [
+    { "pattern": "carolcorax.com/tavernadoloot", "zone_name": "carolcorax.com" },
+    { "pattern": "carolcorax.com/tavernadoloot/*", "zone_name": "carolcorax.com" }
+  ],
+  // As outras branches ganham uma prévia num endereço *.workers.dev, que exige este bloco.
+  "previews": {},
+  // O site oficial fica só em carolcorax.com; as prévias, em workers.dev.
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    // Saída do build do Vite. O base_path liga /tavernadoloot/... a esses arquivos e
+    // precisa ser igual ao `base` de vite.config.js.
+    "directory": "./dist",
+    "base_path": "/tavernadoloot",
+    // Um endereço que não é arquivo (/tavernadoloot/carrinho) recebe o index.html, e o
+    // React Router mostra a página certa, ou a nossa 404.
+    "not_found_handling": "single-page-application"
+  }
+}
