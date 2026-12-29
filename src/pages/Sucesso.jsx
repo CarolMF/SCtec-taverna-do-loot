@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useLocation, Navigate } from 'react-router-dom'; 
 import { useCarrinho } from '../hooks/useCarrinho.js';
 import BotaoPixel from '../components/BotaoPixel';
-import sucessoImg from '../assets/img/ui/sucess.png'
+import sucessoImg from '../assets/img/ui/sucess.webp'
 
 function Sucesso() {
     const location = useLocation();

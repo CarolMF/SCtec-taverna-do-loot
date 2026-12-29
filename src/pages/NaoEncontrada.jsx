@@ -1,5 +1,5 @@
 import BotaoPixel from '../components/BotaoPixel.jsx';                         
-import goblinImg from '../assets/img/ui/goblin.png';                           
+import goblinImg from '../assets/img/ui/goblin.webp';                           
                                                                                 
 function NaoEncontrada() {                                                     
     return (                                                                   
