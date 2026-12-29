@@ -1,12 +1,13 @@
-# Mantém o endereço antigo (taverna-do-loot.netlify.app) no ar durante a mudança para a
-# Cloudflare. Lá o site fica na raiz, e não em /tavernadoloot/.
+# O site mudou para carolcorax.com/tavernadoloot/ (Cloudflare, ver wrangler.jsonc).
+# A Netlify só leva quem chega pelo endereço antigo para a mesma página no novo.
 [build]
-  command = "npm run build -- --base=/"
-  publish = "dist"
+  # Não há o que construir: todo endereço é redirecionado
+  command = "echo 'Only redirects'"
+  publish = "public"
 
-# Qualquer endereço recebe o index.html, e o React Router mostra a página certa.
-# (Substitui o public/_redirects, que a Cloudflare também leria.)
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "https://carolcorax.com/tavernadoloot/:splat"
+  status = 301
+  # Vale mesmo quando existe um arquivo com aquele endereço
+  force = true
