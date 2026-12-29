@@ -1,6 +1,6 @@
 // Mensagem "Tentativa de golpe identificada"
 import BotaoPixel from '../components/BotaoPixel.jsx'
-import falhaImg from '../assets/img/ui/fail.png'
+import falhaImg from '../assets/img/ui/fail.webp'
 
 function Falha() {
     return (

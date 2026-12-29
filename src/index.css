@@ -47,7 +47,7 @@ body {
 	color: var(--cor-texto);
 	min-height: 100vh;
 	background-color: var(--cor-fundo);
-	background-image: url("./assets/img/bg/bg.jpg");
+	background-image: url("./assets/img/bg/bg.webp");
 	background-size: cover;
 	background-position: center;
 	background-attachment: fixed;
@@ -484,7 +484,7 @@ h2 {
 	8. PAGAMENTO (FORMULÁRIO)
 	========================================= */
 .pagina-pagamento {
-	background-image: url("./assets/img/ui/papyrus.png");
+	background-image: url("./assets/img/ui/papyrus.webp");
 	background-size: 110% 110%;
 	background-repeat: no-repeat;
 	background-position: center;
@@ -543,7 +543,7 @@ h2 {
 	flex-direction: row;
 	align-items: center;
 	gap: 24px;
-	background-image: url("./assets/img/ui/paper.png");
+	background-image: url("./assets/img/ui/paper.webp");
 	background-size: 100% 100%;
 	box-shadow: none;
 }
@@ -574,7 +574,7 @@ h2 {
 	========================================= */
 @media (max-width: 768px) {
 	body {
-		background-image: url("./assets/img/bg/bg-mobile.jpg");
+		background-image: url("./assets/img/bg/bg-mobile.webp");
 	}
 
 	h1 {
@@ -598,7 +598,7 @@ h2 {
 
 	/* Pagamento */
 	.pagina-pagamento {
-		background-image: url("./assets/img/ui/papyrus-mobile.png");
+		background-image: url("./assets/img/ui/papyrus-mobile.webp");
 		padding: 4rem 3.2rem;
 		box-shadow: none;
 	}
@@ -609,7 +609,7 @@ h2 {
 
 	/* Resultado: imagem do personagem fica acima do texto */
 	.pagina-resultado {
-		background-image: url("./assets/img/ui/paper-mobile.png");
+		background-image: url("./assets/img/ui/paper-mobile.webp");
 		flex-direction: column;
 		text-align: center;
 		gap: 1rem;
