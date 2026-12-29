@@ -8,7 +8,7 @@ Bem-vindo(a) à **Taverna do Loot**, uma Single Page Application (SPA) completa 
 
 ## 🌐 Links Rápidos da Missão
 
-- 🚀 **Aplicação Publicada (Deploy Netlify):** [https://taverna-do-loot.netlify.app](https://taverna-do-loot.netlify.app)
+- 🚀 **Aplicação Publicada (Cloudflare):** [https://carolcorax.com/tavernadoloot/](https://carolcorax.com/tavernadoloot/)
 - 📦 **Repositório GitHub:** [https://github.com/CarolMF/SCtec-taverna-do-loot](https://github.com/CarolMF/SCtec-taverna-do-loot)
 - 📋 **Quadro Kanban (GitHub Projects):** [https://github.com/CarolMF/SCtec-taverna-do-loot/projects](https://github.com/CarolMF/SCtec-taverna-do-loot/projects)
 
@@ -149,7 +149,7 @@ taverna-do-loot/
 │   └── main.jsx                 # Ponto de entrada com BrowserRouter
 ├── db.json                      # Catálogo com 13 itens lendários e suas categorias
 ├── package.json                 # Dependências e scripts de execução
-├── netlify.toml                 # Build e rotas da SPA na Netlify (endereço antigo)
+├── netlify.toml                 # Redireciona o endereço antigo (Netlify) para o novo
 ├── vite.config.js               # Configuração do Vite e do Vitest
 ├── wrangler.jsonc               # Publicação na Cloudflare (carolcorax.com/tavernadoloot/)
 └── README.md                    # Documentação oficial da taverna
